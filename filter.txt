@@ -1,6 +1,6 @@
 [Adblock Plus]
 ! Title: scb_adblock_list
-! Version: 2023.1111.1
+! Version: 2026.1220.1
 ! Expires: 1 hour
 ! Homepage: https://github.com/Twilight3847/scb_adblock_list
 
@@ -189,3 +189,28 @@ mnya.tw##div.mnyaAD-block
 
 ! hentai-manga.org
 ||hentai-manga.org/upload/assets/js/anti-adblock.js$script,domain=hentai-manga.org
+
+
+! avscan.cc
+!! 贊助商輪播導流的第三方廣告域名
+||afengyue.com^
+||hhydjk6.com^
+||xkvip101.com^
+!! VPN 聯盟行銷（edge.360buyimg.men 是仿京東圖床的域名）與其站內跳板
+||edge.360buyimg.men^
+||avscan.cc/go/vpn/
+!! 合作影片廣告跳板 /go/p/ -> pik.kuaichuanyun6.com
+||avscan.cc/go/p/
+||pik.kuaichuanyun6.com^
+!! 贊助卡圖片（挂在站內 /img/logo/card-*）
+||avscan.cc/img/logo/card-$image
+!! 贊助商輪播
+avscan.cc##section[id="spRail"]
+!! 頁面中段「⚡ 贊助推薦：VPN」區塊
+avscan.cc##div[id="sponsor-ad"]
+!! 搜尋結果卡片的合作廠商按鈕（跳 /go/p/）
+avscan.cc##a[class="partner-btn"]
+!! 「先看廣告再前往」的 VPN 推銷彈窗面板
+avscan.cc##div[class="watch-confirm"]
+!! 預先寫 vpn_ack,跳過中文頁面點擊熱搜時的 VPN 彈窗攔截
+avscan.cc##+js(set-local-storage-item, vpn_ack, 1)
